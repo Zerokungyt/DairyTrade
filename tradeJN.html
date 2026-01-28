@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DAIRYTRADE | Trading Journal</title>
+  <link rel="stylesheet" href="css/tradeJN.css">
+</head>
+
+<body class="app">
+
+  <header class="top-bar">
+    <button class="btn small" onclick="backMenu()">← Menu</button>
+
+    <div class="month-control">
+      <button class="btn ghost" onclick="prevMonth()">‹</button>
+      <h1 id="monthTitle">March 2026</h1>
+      <button class="btn ghost" onclick="nextMonth()">›</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="weekdays">
+    <div>Sun</div>
+    <div>Mon</div>
+    <div>Tue</div>
+    <div>Wed</div>
+    <div>Thu</div>
+    <div>Fri</div>
+    <div>Sat</div>
+</div>
+    <div class="calendar" id="calendarGrid"></div>
+  </main>
+
+  
+  <!-- MODAL -->
+<div class="modal hidden" id="tradeModal">
+  <div class="modal-card">
+    <h2 id="modalDate">Date</h2>
+
+    <input type="number" id="capitalInput" placeholder="Capital (USD)">
+    <input type="text" id="symbolInput" placeholder="Symbol (ex. XAUUSD)">
+    <input type="number" id="netInput" placeholder="Profit / Loss (USD)">
+    <input type="number" id="withdrawInput" placeholder="withdraw (USD)">
+    
+    <select id="emotionInput">
+      <option value="">Emotion</option>
+      <option value="Calm">Calm</option>
+      <option value="FOMO">FOMO</option>
+      <option value="Fear">Fear</option>
+      <option value="Overconfident">Overconfident</option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="saveTrade()">Save</button>
+      <button class="btn outline" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+  <script src="js/tradeJN.js"></script>
+</body>
+</html>

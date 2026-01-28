@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DAIRYTRADE | CHART</title>
+  <link rel="stylesheet" href="css/chart.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app" onload="loadChart()">
+
+    <div class="top-bar">
+        <button class="btn ghost" onclick="backMenu()">←</button>
+
+        <div class="month-control">
+            <button class="btn ghost small" onclick="prevMonth()">‹</button>
+            <h1 id="monthTitle">Month</h1>
+            <button class="btn ghost small" onclick="nextMonth()">›</button>
+        </div>
+
+        <div></div>
+    </div>
+
+    <div class="container"> <!--main-->
+        <div class="chart-header">
+            <h2>Monthly Performance</h2>
+        </div>
+
+        <div class="ChartArea"><!--left-->
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="summary"><!--info-->
+            <div class="box plus"><span>Profit</span><b id="profit">+$0.00</b></div>
+            <div class="box minus"><span>Loss</span><b id="loss">-$0.00</b></div>
+            <div class="box net"><span>Net P/L</span><b id="net">$0.00</b></div>
+        </div>
+    </div>
+    <!--Line chart-->
+    <div class="linechartB">
+        <h2>Monthly P/L Trend</h2>
+        <canvas id="lineChart"></canvas>
+    </div>
+
+  <script src="js/chart.js"></script>
+</body>
+</html>

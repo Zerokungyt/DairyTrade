@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>DAIRYTRADE | DASHBOARD</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body class="dark" onload="checkAuth(); loadSummary();">
+        <div class="menu-container">
+            <h1 class="title">DAIRYTRADE</h1>
+            <p class="subtitle">Trading Dashboard</p>
+            <!--CARD-->
+            <div class="cards">
+                <div class = "card">
+                    <span>Capital</span>
+                    <h2 id="capital">0</h2>
+                </div>
+                <div class="card profit">
+                    <span>Total Profit</span>
+                    <h2 id="profit">+0.00</h2>
+                </div>
+                <div class="card loss">
+                    <span>Total Loss</span>
+                    <h2 id="loss">-0.00</h2>
+                </div>
+                <div class="card net">
+                    <span>Net P/L</span>
+                    <h2 id="net">0</h2>
+                </div>
+                <div class="card W">
+                    <span>Withdraw</span>
+                    <h2 id="withdraw">0</h2>
+                </div>
+                <div class="card t">
+                    <span>Total Balance</span>
+                    <h2 id="balance">0</h2>
+                </div>                                    
+            </div>
+
+        <div class="action">
+            <p><button class="btn" onclick="goTrade()">📊 Trading Journal</button></p>
+            <p><button class="btn" onclick="goChart()">📈 Monthly Chart</button></p>
+            <p><button class="btn outline" onclick="toggleVersion()">ℹ️ Version</button></p>
+            <p><button class="btn outline" onclick="openReset()">Reset Data</button></p>
+        </div>
+
+        <!-- VERSION -->
+        <div id="versionBox" class="card version hidden">
+            <span>DAIRYTRADE</span>
+            <h2>v1.0.0</h2>
+            <p style="font-size:13px;opacity:.7">
+                Developed by Lucaszilp <br>
+                Last update: Jan 2026
+            </p>
+        </div>
+
+        <script src="js/auth.js"></script>
+        <script src="js/menu.js"></script>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+        <!-- RESET CONFIRM MODAL -->
+        <div id="resetModal" class="modal">
+            <div class="modal-box">
+                <h3>Confirm Reset</h3>
+                <p>Enter PIN to reset all trading data</p>
+
+                <input type="password" id="resetPin" placeholder="Enter PIN">
+                <p id="pinError" class="error-text"></p>
+
+                <div class="modal-actions">
+                    <button class="btn outline" onclick="closeReset()">Cancel</button>
+                    <button class="btn" onclick="confirmReset()">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
